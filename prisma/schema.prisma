@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model problems {
+  id          Int           @id @default(autoincrement())
+  title       String        @db.VarChar(150)
+  difficulty  String        @db.VarChar(150)
+  description String
+  constraints String?
+  submissions submissions[]
+}
+
+model submissions {
+  id             Int       @id @default(autoincrement())
+  user_id        Int?
+  problem_id     Int?
+  source_code    String
+  language       String    @db.VarChar(30)
+  status         String?   @default("QUEUED") @db.VarChar(30)
+  execution_time Int?
+  memory_kb      Int?
+  problems       problems? @relation(fields: [problem_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users          users?    @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model users {
+  id          Int           @id @default(autoincrement())
+  username    String        @db.VarChar(50)
+  email       String        @unique @db.VarChar(100)
+  password    String        @db.VarChar(255)
+  submissions submissions[]
+}
