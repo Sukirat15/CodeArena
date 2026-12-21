@@ -32,6 +32,47 @@ app.get("/api/problems",async(req,res)=>{
     }
 });
 
+
+app.get("/api/problems/:id", async (req, res) => {
+  console.log("PROBLEM DETAILS ROUTE HIT");
+
+  try {
+
+    const problemId = Number(req.params.id);
+
+    if (!Number.isInteger(problemId) || problemId <= 0) {
+      return res.status(400).json({
+        message: "Invalid problem ID"
+      });
+    }
+
+    const problem = await prisma.problems.findUnique({
+      where: {
+        id: problemId
+      }
+    });
+
+    if (!problem) {
+      return res.status(404).json({
+        message: "Problem not found"
+      });
+    }
+
+    res.json(problem);
+
+  } catch (error) {
+
+    console.log("Error fetching problem:", error.message);
+
+    res.status(500).json({
+      message: "Failed to fetch problem"
+    });
+
+  }
+
+});
+
+
 app.post("/api/submissions",authenticateToken,async(req,res)=>{
       try{
            const userId=req.user.userId;

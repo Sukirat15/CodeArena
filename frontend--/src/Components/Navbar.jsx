@@ -1,4 +1,6 @@
 
+import { Link } from "react-router-dom";
+
 function Navbar({ isAuthenticated, onLogout }) {
   return (
     <nav className="navbar">
@@ -11,8 +13,8 @@ function Navbar({ isAuthenticated, onLogout }) {
       <div className="navbar-links">
         {isAuthenticated && (
           <>
-            <a href="/">Dashboard</a>
-            <a href="/problems">Problems</a>
+            <Link to="/">Dashboard</Link>
+            <Link to="/problems">Problems</Link>
 
             <button
               className="logout-btn"

@@ -1,0 +1,74 @@
+
+.problem-details-page {
+  min-height: calc(100vh - 65px);
+  background: #0f1022;
+  color: #f8fafc;
+  padding: 35px 5%;
+}
+
+.problem-details-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.problem-description-panel {
+  background: #1c1d38;
+  border: 1px solid #373b60;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.problem-title-section {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.problem-title-section h1 {
+  font-size: 30px;
+}
+
+.problem-description-panel h2 {
+  font-size: 20px;
+  margin: 25px 0 12px;
+  color: #b69aff;
+}
+
+.problem-description {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #d1d5db;
+  white-space: pre-wrap;
+}
+
+.problem-constraints {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #d1d5db;
+  white-space: pre-wrap;
+}
+.problem-details-container {
+  max-width: 1300px;
+}
+
+.problem-description-panel {
+  padding: 35px;
+  background: #191a32;
+  border-color: #393b60;
+}
+
+.problem-title-section {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #393b60;
+  margin-bottom: 25px;
+}
+
+.problem-description-panel h2 {
+  margin-top: 28px;
+}
+
+.problem-description {
+  font-size: 16px;
+  line-height: 1.9;
+}

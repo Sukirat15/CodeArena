@@ -4,6 +4,9 @@ import Dashboard from "./Pages/Dashboard";
 import { useState } from "react";
 import axios from "axios";
 import "./App.css";
+import { Routes, Route, Navigate } from "react-router-dom";
+import Problems from "./Pages/Problems";
+import ProblemDetails from "./Pages/ProblemDetails";
 
 function App() {
   const [isLogin, setIsLogin] = useState(true);
@@ -13,7 +16,9 @@ function App() {
   const [password, setPassword] = useState("");
 
   const [message, setMessage] = useState("");
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(
+  Boolean(localStorage.getItem("token"))
+);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -81,7 +86,12 @@ return (
     />
 
     {isAuthenticated ? (
-      <Dashboard />
+     <Routes>
+    <Route path="/" element={<Dashboard />} />
+    <Route path="/problems" element={<Problems />} />
+    <Route path="/problems/:id" element={<ProblemDetails />} />
+    <Route path="*" element={<Navigate to="/" />} />
+  </Routes>
     ) : (
       <div className="auth-page">
         <div className="auth-card">

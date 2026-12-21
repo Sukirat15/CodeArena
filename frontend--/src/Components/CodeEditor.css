@@ -1,0 +1,152 @@
+
+.code-editor-container {
+  margin-top: 35px;
+  background: #151629;
+  border: 1px solid #393b60;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Editor toolbar */
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 22px;
+  background: #20213d;
+  border-bottom: 1px solid #393b60;
+}
+
+.editor-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.editor-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #34265d;
+  color: #b69aff;
+  border-radius: 11px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.editor-heading h3 {
+  color: #f8fafc;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.editor-heading p {
+  color: #9ca3c5;
+  font-size: 12px;
+}
+
+/* Language selector */
+
+.language-select {
+  background: #303252;
+  border: 1px solid #555982;
+  color: #f8fafc;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+
+.language-select:focus {
+  border-color: #9875ff;
+}
+
+.language-select option {
+  background: #20213d;
+  color: white;
+}
+
+/* Monaco editor */
+
+.monaco-wrapper {
+  padding: 8px;
+  background: #1e1e1e;
+}
+
+/* Editor footer */
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #20213d;
+  border-top: 1px solid #393b60;
+  color: #aeb4d0;
+  font-size: 12px;
+}
+
+.editor-footer span:first-child {
+  color: #4adea0;
+}
+
+@media (max-width: 600px) {
+  .editor-header {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .editor-heading h3 {
+    font-size: 14px;
+  }
+
+  .language-select {
+    padding: 8px;
+  }
+
+  .editor-footer {
+    padding: 10px;
+  }
+}
+.editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 15px 20px;
+  background: #20213d;
+  border-top: 1px solid #393b60;
+}
+
+.editor-actions button {
+  padding: 11px 20px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.run-btn {
+  background: #303252;
+  border: 1px solid #555982;
+  color: white;
+}
+
+.run-btn:hover {
+  background: #41446b;
+}
+
+.submit-btn {
+  background: #7545ee;
+  border: 1px solid #7545ee;
+  color: white;
+}
+
+.submit-btn:hover {
+  background: #895fff;
+}
