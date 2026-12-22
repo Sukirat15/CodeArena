@@ -6,6 +6,7 @@ import cors from "cors";
 import authRoutes from "./routes/auth.js";
 import authenticateToken from "./middleware/authMiddleware.js";
 import executeCode from "./CodeExecutionService.js";
+import judgeSubmission from "./judgeService.js";
 
 const app = express();
 
@@ -190,6 +191,49 @@ app.post("/api/run", authenticateToken, async (req, res) => {
     }
 });
 
+
+app.post("/api/submit", authenticateToken, async (req, res) => {
+    try {
+        // Step 1: Get data sent by frontend
+        const { problemId, language, sourceCode } = req.body;
+
+        // Step 2: Validate input
+        const id = Number(problemId);
+
+        if (
+            !Number.isInteger(id) ||
+            id <= 0 ||
+            !language ||
+            !sourceCode?.trim()
+        ) {
+            return res.status(400).json({
+                message: "Valid problem ID, language and source code are required"
+            });
+        }
+
+        // Step 3: Run the judging service
+        const result = await judgeSubmission(
+            id,
+            sourceCode,
+            language
+        );
+
+        // Step 4: Return the verdict
+        res.json({
+            problemId: id,
+            verdict: result.verdict,
+            passed: result.passed,
+            total: result.total
+        });
+
+    } catch (error) {
+        console.log("Submission error:", error.response?.data || error.message);
+
+        res.status(500).json({
+            message: "Unable to judge submission. Please try again."
+        });
+    }
+});
 
 // START SERVER
 app.listen(3000, () => {

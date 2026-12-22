@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useParams } from "react-router-dom";
 import Editor from "@monaco-editor/react";
 import axios from "axios";
 import "./CodeEditor.css";
@@ -111,65 +112,61 @@ class Program {
 
 function CodeEditor() {
 
+    // Get problem ID from URL
+    const { id } = useParams();
+
+    // Existing states
     const [language, setLanguage] = useState("cpp");
-
-    const [code, setCode] = useState(
-        languages.cpp.template
-    );
-
+    const [code, setCode] = useState(languages.cpp.template);
     const [stdin, setStdin] = useState("");
-
     const [output, setOutput] = useState("");
-
     const [loading, setLoading] = useState(false);
-
     const [status, setStatus] = useState("");
-
     const [executionTime, setExecutionTime] = useState(null);
-
     const [memory, setMemory] = useState(null);
 
+    // New submission states
+    const [submitting, setSubmitting] = useState(false);
+    const [submissionResult, setSubmissionResult] = useState(null);
+    const [submitError, setSubmitError] = useState("");
 
+    // Change programming language
     function handleLanguageChange(event) {
 
         const selectedLanguage = event.target.value;
 
         setLanguage(selectedLanguage);
-
         setCode(languages[selectedLanguage].template);
 
         setOutput("");
         setStatus("");
         setExecutionTime(null);
         setMemory(null);
+
+        setSubmissionResult(null);
+        setSubmitError("");
     }
 
-
+    // Run code with custom input
     async function handleRun() {
 
         try {
 
             setLoading(true);
-
             setOutput("Executing your code...");
-
             setStatus("");
-
             setExecutionTime(null);
-
             setMemory(null);
 
             const token = localStorage.getItem("token");
 
             const response = await axios.post(
                 "http://localhost:3000/api/run",
-
                 {
                     sourceCode: code,
                     language: language,
                     stdin: stdin
                 },
-
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -180,25 +177,17 @@ function CodeEditor() {
             const result = response.data;
 
             setStatus(result.status || "Completed");
-
             setExecutionTime(result.executionTime);
-
             setMemory(result.memory);
 
             if (result.compileOutput) {
-
                 setOutput(result.compileOutput);
-
             } else if (result.error) {
-
                 setOutput(result.error);
-
             } else {
-
                 setOutput(
                     result.output || "Program executed successfully. No output."
                 );
-
             }
 
         } catch (error) {
@@ -219,6 +208,48 @@ function CodeEditor() {
         }
     }
 
+    // Submit solution against database test cases
+    async function handleSubmit() {
+
+        try {
+
+            setSubmitting(true);
+            setSubmissionResult(null);
+            setSubmitError("");
+
+            const token = localStorage.getItem("token");
+
+            const response = await axios.post(
+                "http://localhost:3000/api/submit",
+                {
+                    problemId: Number(id),
+                    language: language,
+                    sourceCode: code
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            setSubmissionResult(response.data);
+
+        } catch (error) {
+
+            console.log("Submission error:", error);
+
+            setSubmitError(
+                error.response?.data?.message ||
+                "Unable to submit solution. Please try again."
+            );
+
+        } finally {
+
+            setSubmitting(false);
+
+        }
+    }
 
     return (
 
@@ -255,7 +286,6 @@ function CodeEditor() {
 
             </div>
 
-
             <div className="monaco-wrapper">
 
                 <Editor
@@ -277,7 +307,6 @@ function CodeEditor() {
 
             </div>
 
-
             <div className="custom-input-container">
 
                 <h3>Custom Input (stdin)</h3>
@@ -292,26 +321,25 @@ function CodeEditor() {
 
             </div>
 
-
             <div className="editor-actions">
 
                 <button
                     className="run-btn"
                     onClick={handleRun}
-                    disabled={loading}
+                    disabled={loading || submitting}
                 >
                     {loading ? "Executing..." : "▶ Run Code"}
                 </button>
 
                 <button
                     className="submit-btn"
-                    onClick={() => alert("Submit functionality coming soon!")}
+                    onClick={handleSubmit}
+                    disabled={submitting || loading}
                 >
-                    Submit Solution
+                    {submitting ? "Submitting..." : "Submit Solution"}
                 </button>
 
             </div>
-
 
             <div className="output-container">
 
@@ -328,7 +356,6 @@ function CodeEditor() {
                     )}
 
                 </div>
-
 
                 {status && (
 
@@ -350,12 +377,55 @@ function CodeEditor() {
 
                 )}
 
-
                 <pre className="output-box">
                     {output || "Your program output will appear here."}
                 </pre>
 
             </div>
+
+            {/* Submission result */}
+
+            {submitting && (
+
+                <div className="submission-result">
+                    <h3>Judging your solution...</h3>
+                    <p>Running test cases. Please wait.</p>
+                </div>
+
+            )}
+
+            {submitError && (
+
+                <div className="submission-result">
+                    <h3>Submission Failed</h3>
+                    <p>{submitError}</p>
+                </div>
+
+            )}
+
+            {submissionResult && (
+
+                <div className="submission-result">
+
+                    <h3>Submission Result</h3>
+
+                    <h2 className={
+                        submissionResult.verdict === "Accepted"
+                            ? "accepted"
+                            : "wrong-answer"
+                    }>
+                        {submissionResult.verdict}
+                    </h2>
+
+                    <p>
+                        Test Cases Passed: {submissionResult.passed}
+                        {" / "}
+                        {submissionResult.total}
+                    </p>
+
+                </div>
+
+            )}
 
         </div>
 
