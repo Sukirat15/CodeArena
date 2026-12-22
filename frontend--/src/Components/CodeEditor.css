@@ -150,3 +150,89 @@
 .submit-btn:hover {
   background: #895fff;
 }
+
+.custom-input-container,
+.output-container {
+    padding: 18px 20px;
+    background: #20213d;
+    border-top: 1px solid #393b60;
+}
+
+.custom-input-container h3,
+.output-container h3 {
+    color: #f8fafc;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.custom-input {
+    width: 100%;
+    box-sizing: border-box;
+    background: #151629;
+    border: 1px solid #393b60;
+    border-radius: 9px;
+    padding: 12px;
+    color: white;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+}
+
+.custom-input:focus {
+    border-color: #9875ff;
+}
+
+.output-box {
+    min-height: 65px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #151629;
+    border: 1px solid #393b60;
+    border-radius: 9px;
+    padding: 14px;
+    color: #4adea0;
+    font-size: 14px;
+    font-family: monospace;
+}
+
+.run-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.output-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.execution-status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #263b32;
+    color: #4adea0;
+}
+
+.execution-status.runtime-error,
+.execution-status.compilation-error,
+.execution-status.execution-failed {
+    background: #482b35;
+    color: #fb7185;
+}
+
+.execution-metrics {
+    display: flex;
+    gap: 20px;
+    color: #aeb4d0;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.run-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
