@@ -23,7 +23,7 @@ function ProblemDetails() {
         setError("");
 
         const response = await axios.get(
-          `http://localhost:3000/api/problems/${id}`
+          `${import.meta.env.VITE_API_URL}/api/problems/${id}`
         );
 
         setProblem(response.data);
@@ -85,8 +85,8 @@ function ProblemDetails() {
           <p className="problem-constraints">
             {problem.constraints || "No constraints available."}
           </p>
-           
-           <CodeEditor />
+
+          <CodeEditor />
         </div>
 
       </div>

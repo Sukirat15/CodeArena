@@ -161,7 +161,7 @@ function CodeEditor() {
             const token = localStorage.getItem("token");
 
             const response = await axios.post(
-                "http://localhost:3000/api/run",
+                `${import.meta.env.VITE_API_URL}/api/run`,
                 {
                     sourceCode: code,
                     language: language,
@@ -220,7 +220,7 @@ function CodeEditor() {
             const token = localStorage.getItem("token");
 
             const response = await axios.post(
-                "http://localhost:3000/api/submit",
+                `${import.meta.env.VITE_API_URL}/api/submit`,
                 {
                     problemId: Number(id),
                     language: language,

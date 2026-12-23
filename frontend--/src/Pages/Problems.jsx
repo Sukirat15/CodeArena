@@ -23,7 +23,7 @@ function Problems() {
         setError("");
 
         const response = await axios.get(
-          "http://localhost:3000/api/problems"
+          `${import.meta.env.VITE_API_URL}/api/problems`
         );
 
         setProblems(response.data);

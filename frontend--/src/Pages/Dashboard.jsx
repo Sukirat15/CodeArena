@@ -19,7 +19,7 @@ function Dashboard() {
         setLoading(true);
 
         const response = await axios.get(
-          "http://localhost:3000/api/problems"
+          `${import.meta.env.VITE_API_URL}/api/problems`
         );
 
         setProblems(response.data);
@@ -119,22 +119,22 @@ function Dashboard() {
 
         ) : (
 
-       problems.slice(0, 5).map((problem) => (
-  <Link
-    to={`/problems/${problem.id}`}
-    className="dashboard-problem-card"
-    key={problem.id}
-  >
-    <div className="dashboard-problem-info">
-      <div className="dashboard-problem-number">{problem.id}</div>
-      <h3>{problem.title}</h3>
-    </div>
+          problems.slice(0, 5).map((problem) => (
+            <Link
+              to={`/problems/${problem.id}`}
+              className="dashboard-problem-card"
+              key={problem.id}
+            >
+              <div className="dashboard-problem-info">
+                <div className="dashboard-problem-number">{problem.id}</div>
+                <h3>{problem.title}</h3>
+              </div>
 
-    <span className={`difficulty-badge ${problem.difficulty.toLowerCase()}`}>
-      {problem.difficulty}
-    </span>
-  </Link>
-))
+              <span className={`difficulty-badge ${problem.difficulty.toLowerCase()}`}>
+                {problem.difficulty}
+              </span>
+            </Link>
+          ))
 
         )}
 

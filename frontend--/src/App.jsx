@@ -17,8 +17,8 @@ function App() {
 
   const [message, setMessage] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(
-  Boolean(localStorage.getItem("token"))
-);
+    Boolean(localStorage.getItem("token"))
+  );
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -30,7 +30,7 @@ function App() {
 
       if (isLogin) {
         response = await axios.post(
-          "http://localhost:3000/api/auth/login",
+          `${import.meta.env.VITE_API_URL}/api/auth/login`,
           {
             email: email,
             password: password
@@ -42,13 +42,13 @@ function App() {
         localStorage.setItem("token", token);
 
         setMessage("Login successful!");
-         setIsAuthenticated(true);
+        setIsAuthenticated(true);
 
         console.log("Logged-in user:", response.data.user);
 
       } else {
         response = await axios.post(
-          "http://localhost:3000/api/auth/register",
+          `${import.meta.env.VITE_API_URL}/api/auth/register`,
           {
             username: username,
             email: email,
@@ -69,105 +69,105 @@ function App() {
   }
 
   function handleLogout() {
-  localStorage.removeItem("token");
+    localStorage.removeItem("token");
 
-  setIsAuthenticated(false);
+    setIsAuthenticated(false);
 
-  setIsLogin(true);
+    setIsLogin(true);
 
-  setMessage("");
-}
+    setMessage("");
+  }
 
-return (
-  <div>
-    <Navbar
-      isAuthenticated={isAuthenticated}
-      onLogout={handleLogout}
-    />
+  return (
+    <div>
+      <Navbar
+        isAuthenticated={isAuthenticated}
+        onLogout={handleLogout}
+      />
 
-    {isAuthenticated ? (
-     <Routes>
-    <Route path="/" element={<Dashboard />} />
-    <Route path="/problems" element={<Problems />} />
-    <Route path="/problems/:id" element={<ProblemDetails />} />
-    <Route path="*" element={<Navigate to="/" />} />
-  </Routes>
-    ) : (
-      <div className="auth-page">
-        <div className="auth-card">
+      {isAuthenticated ? (
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/problems" element={<Problems />} />
+          <Route path="/problems/:id" element={<ProblemDetails />} />
+          <Route path="*" element={<Navigate to="/" />} />
+        </Routes>
+      ) : (
+        <div className="auth-page">
+          <div className="auth-card">
 
-          <div className="auth-logo">
-            <h1>CodeArena</h1>
-            <p>Practice. Improve. Get placement ready.</p>
-          </div>
+            <div className="auth-logo">
+              <h1>CodeArena</h1>
+              <p>Practice. Improve. Get placement ready.</p>
+            </div>
 
-          <h2>
-            {isLogin ? "Welcome Back!" : "Create Account"}
-          </h2>
+            <h2>
+              {isLogin ? "Welcome Back!" : "Create Account"}
+            </h2>
 
-          <p className="auth-subtitle">
-            {isLogin
-              ? "Login to continue your coding journey."
-              : "Join CodeArena and start practising."}
-          </p>
+            <p className="auth-subtitle">
+              {isLogin
+                ? "Login to continue your coding journey."
+                : "Join CodeArena and start practising."}
+            </p>
 
-          <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit}>
 
-            {!isLogin && (
+              {!isLogin && (
+                <input
+                  type="text"
+                  placeholder="Username"
+                  value={username}
+                  onChange={(event) => setUsername(event.target.value)}
+                  required
+                />
+              )}
+
               <input
-                type="text"
-                placeholder="Username"
-                value={username}
-                onChange={(event) => setUsername(event.target.value)}
+                type="email"
+                placeholder="Email address"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
                 required
               />
-            )}
 
-            <input
-              type="email"
-              placeholder="Email address"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              required
-            />
+              <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+              />
 
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              required
-            />
+              <button className="auth-submit" type="submit">
+                {isLogin ? "Login to CodeArena" : "Create Account"}
+              </button>
 
-            <button className="auth-submit" type="submit">
-              {isLogin ? "Login to CodeArena" : "Create Account"}
-            </button>
+            </form>
 
-          </form>
+            <p>{message}</p>
 
-          <p>{message}</p>
+            <p className="auth-switch">
+              {isLogin
+                ? "Don't have an account?"
+                : "Already have an account?"}
 
-          <p className="auth-switch">
-            {isLogin
-              ? "Don't have an account?"
-              : "Already have an account?"}
+              <button
+                type="button"
+                onClick={() => {
+                  setIsLogin(!isLogin);
+                  setMessage("");
+                }}
+              >
+                {isLogin ? "Register" : "Login"}
+              </button>
+            </p>
 
-            <button
-              type="button"
-              onClick={() => {
-                setIsLogin(!isLogin);
-                setMessage("");
-              }}
-            >
-              {isLogin ? "Register" : "Login"}
-            </button>
-          </p>
-
+          </div>
         </div>
-      </div>
-    )}
-  </div>
-);
+      )}
+    </div>
+  );
 }
 
 export default App;
