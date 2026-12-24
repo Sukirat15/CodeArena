@@ -7,6 +7,7 @@ import "./App.css";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Problems from "./Pages/Problems";
 import ProblemDetails from "./Pages/ProblemDetails";
+import SubmissionHistory from "./Pages/SubmissionHistory";
 
 function App() {
   const [isLogin, setIsLogin] = useState(true);
@@ -77,7 +78,7 @@ function App() {
 
     setMessage("");
   }
-
+  
   return (
     <div>
       <Navbar
@@ -91,6 +92,7 @@ function App() {
           <Route path="/problems" element={<Problems />} />
           <Route path="/problems/:id" element={<ProblemDetails />} />
           <Route path="*" element={<Navigate to="/" />} />
+          <Route path="/submissions" element={<SubmissionHistory />} />
         </Routes>
       ) : (
         <div className="auth-page">

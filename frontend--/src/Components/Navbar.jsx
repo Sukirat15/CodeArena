@@ -15,7 +15,7 @@ function Navbar({ isAuthenticated, onLogout }) {
           <>
             <Link to="/">Dashboard</Link>
             <Link to="/problems">Problems</Link>
-
+            <Link to="/submissions">Submissions</Link>
             <button
               className="logout-btn"
               onClick={onLogout}

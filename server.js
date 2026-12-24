@@ -211,7 +211,7 @@ app.post("/api/submit", authenticateToken, async (req, res) => {
     try {
         // Step 1: Get data sent by frontend
         const { problemId, language, sourceCode } = req.body;
-
+        const userId = req.user.userId;
         // Step 2: Validate input
         const id = Number(problemId);
 
@@ -232,7 +232,16 @@ app.post("/api/submit", authenticateToken, async (req, res) => {
             sourceCode,
             language
         );
-
+        //Save the verdict in database
+        const savedSubmission = await prisma.submissions.create({
+            data: {
+                user_id: userId,
+                problem_id: id,
+                language: language,
+                source_code: sourceCode,
+                status: result.verdict
+            }
+        });
         // Step 4: Return the verdict
         res.json({
             problemId: id,
@@ -249,6 +258,44 @@ app.post("/api/submit", authenticateToken, async (req, res) => {
         });
     }
 });
+
+
+// Get submission history of logged-in user
+app.get("/api/submissions", authenticateToken, async (req, res) => {
+    try {
+        const userId = req.user.userId;
+
+        const submissions = await prisma.submissions.findMany({
+            where: {
+                user_id: userId
+            },
+            include: {
+                problems: {
+                    select: {
+                        title: true,
+                        difficulty: true
+                    }
+                }
+            },
+            orderBy: {
+                id: "desc"
+            }
+        });
+
+        res.json({
+            total: submissions.length,
+            submissions: submissions
+        });
+
+    } catch (error) {
+        console.log("Submission history error:", error);
+
+        res.status(500).json({
+            message: "Unable to fetch submission history"
+        });
+    }
+});
+
 
 // START SERVER
 const PORT = process.env.PORT || 3000;
