@@ -58,11 +58,26 @@ app.get("/api/problems/:id", async (req, res) => {
             });
         }
 
-        const problem = await prisma.problems.findUnique({
+       const problem = await prisma.problems.findUnique({
+    where: {
+        id: problemId
+    },
+    include: {
+        problem_test_cases: {
             where: {
-                id: problemId
+                is_sample: true
+            },
+            select: {
+                id: true,
+                input: true,
+                expected_output: true
+            },
+            orderBy: {
+                id: "asc"
             }
-        });
+        }
+    }
+});
 
         if (!problem) {
             return res.status(404).json({

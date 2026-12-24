@@ -72,3 +72,114 @@
   font-size: 16px;
   line-height: 1.9;
 }
+
+
+/* Sample Test Cases */
+
+.sample-testcases-section {
+  margin: 30px 0;
+  color: #1f2937;
+}
+
+.examples-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.examples-heading h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #111827;
+}
+
+.examples-heading span {
+  font-size: 13px;
+  color: #64748b;
+  background: #eaf0f7;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.example-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.example-card h3 {
+  color: #334155;
+  font-size: 15px;
+  margin: 0 0 18px;
+}
+
+.example-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.example-code-section {
+  min-width: 0;
+}
+
+.example-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.example-label span {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.example-label button {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  padding: 5px 11px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.example-label button:hover {
+  background: #e2e8f0;
+}
+
+.example-code-section pre {
+  background: #172033;
+  color: #e2e8f0;
+  padding: 16px;
+  border-radius: 8px;
+  margin: 0;
+  min-height: 65px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.no-samples {
+  color: #64748b;
+}
+
+@media (max-width: 650px) {
+  .example-content {
+    grid-template-columns: 1fr;
+  }
+
+  .example-card {
+    padding: 14px;
+  }
+}
+

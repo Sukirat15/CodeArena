@@ -25,7 +25,8 @@ function Problems() {
         const response = await axios.get(
           `${import.meta.env.VITE_API_URL}/api/problems`
         );
-
+        console.log("AXIOS RESPONSE:", response.data);
+console.log("AXIOS IS ARRAY:", Array.isArray(response.data));
         setProblems(response.data);
 
       } catch (error) {
